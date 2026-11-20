@@ -4,7 +4,7 @@ description: "A jornada prática e os aprendizados de engenharia ao projetar um 
 heroImage: "/5-day-challenge/thinkautonomous-5-days-challenge.jpeg"
 pubDate: "September 02 2026"
 tags: ["robotics", "software architecture", "computer vision", "drone"]
-draft: false
+draft: true
 ---
 
 Entre os dias 31 de agosto e 5 de setembro de 2026, participei do **5-Day Edgeneer Challenge**, um evento imersivo promovido pela *Think Autonomous*. O objetivo do desafio era direto e exigente: projetar a arquitetura completa de um robô autônomo em apenas 5 dias, justificando escolhas de hardware, limitações físicas, orçamento e algoritmos de controle diante de críticas da comunidade e de um revisor técnico fictício ("The Prosecutor").
