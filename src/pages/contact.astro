@@ -1,0 +1,109 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ContactForm from "@/components/ContactForm.astro";
+import { Icon } from "astro-icon/components";
+
+const whatsappNumber = "212613363308";
+const email = "talismacassoma.manuel@uit.ac.ma";
+
+const contactChannels = [
+//   {
+//     label: "WhatsApp",
+//     value: "+212 613 363 308",
+//     href: `https://wa.me/${whatsappNumber}`,
+//     icon: "mdi:whatsapp",
+//     external: true,
+//   },
+  {
+    label: "Email",
+    value: email,
+    href: `mailto:${email}`,
+    icon: "mdi:email-outline",
+    external: false,
+  },
+  {
+    label: "GitHub",
+    value: "github.com/talisma-cassoma",
+    href: "https://github.com/talisma-cassoma",
+    icon: "mdi:github",
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/talisma-manuel-88ba571b2",
+    href: "https://www.linkedin.com/in/talisma-manuel-88ba571b2/",
+    icon: "mdi:linkedin",
+    external: true,
+  },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch about software engineering projects, research collaborations, or questions about my blog posts."
+>
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-500">
+        Get in touch
+      </p>
+      <h1 class="text-3xl font-bold sm:text-4xl">
+        Let's build <span class="text-emerald-500">something great</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-base-content/70 sm:text-lg">
+        Have a project in mind, a question about an article, or want to collaborate
+        on web, mobile, or AI systems? Send me a message.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-12 sm:pb-16" aria-label="Contact details">
+    <div class="grid gap-8 lg:grid-cols-5 lg:gap-10">
+      <div class="card border border-base-300 bg-base-200 shadow-sm lg:col-span-3">
+        <div class="card-body p-5 sm:p-7">
+          <h2 class="card-title text-xl">Send a message</h2>
+          <p class="mb-2 text-sm leading-relaxed text-base-content/70">
+            Fill out the details and WhatsApp will open with your message ready to send.
+          </p>
+          <ContactForm whatsappNumber={whatsappNumber} />
+        </div>
+      </div>
+
+      <aside class="lg:col-span-2">
+        <h2 class="text-lg font-bold">Other ways to connect</h2>
+        <p class="mt-1 text-sm leading-relaxed text-base-content/70">
+          Choose whichever channel works best for you.
+        </p>
+
+        <ul class="mt-4 space-y-3">
+          {contactChannels.map((channel) => (
+            <li>
+              <a
+                href={channel.href}
+                target={channel.external ? "_blank" : undefined}
+                rel={channel.external ? "noopener noreferrer" : undefined}
+                class="card border border-base-300 bg-base-200 transition-colors hover:border-emerald-500/60 hover:bg-base-300"
+              >
+                <div class="card-body flex-row items-center gap-3 p-4">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
+                    <Icon name={channel.icon} class="h-5 w-5" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-semibold">{channel.label}</span>
+                    <span class="block truncate text-xs text-base-content/70">{channel.value}</span>
+                  </span>
+                  <span class="text-base-content/50" aria-hidden="true">↗</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-4 rounded-2xl border border-base-300 bg-base-200 p-4">
+          <p class="font-semibold">Based in Kénitra, Morocco</p>
+          <p class="mt-1 text-sm text-base-content/70">Available for remote collaborations.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

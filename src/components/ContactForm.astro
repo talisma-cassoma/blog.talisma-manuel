@@ -1,0 +1,181 @@
+---
+interface Props {
+  whatsappNumber?: string;
+}
+
+// International format without '+' or spaces
+const { whatsappNumber = '212613363308' } = Astro.props;
+
+const subjects = [
+  'Web / Mobile App Development',
+  'AI / Computer Vision Project',
+  'Embedded Systems & IoT',
+  'Freelance / Consulting Inquiry',
+  'Blog Collaboration / Guest Post',
+  'Technical Question / Feedback',
+];
+---
+
+<form
+  id="whatsapp-contact-form"
+  class="space-y-4"
+  data-whatsapp={whatsappNumber}
+>
+  <div>
+    <label for="name" class="mb-1.5 block text-sm font-medium">
+      Your name <span class="text-emerald-500" aria-hidden="true">*</span>
+    </label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      autocomplete="name"
+      required
+      placeholder="e.g., Jane Doe"
+      class="input input-bordered w-full bg-base-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+    />
+  </div>
+
+  <div>
+    <label for="email" class="mb-1.5 block text-sm font-medium">
+      Email address <span class="text-xs font-normal text-base-content/60">(optional)</span>
+    </label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      autocomplete="email"
+      placeholder="you@example.com"
+      class="input input-bordered w-full bg-base-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+    />
+  </div>
+
+  <div>
+    <label for="subject" class="mb-1.5 block text-sm font-medium">
+      Subject <span class="text-emerald-500" aria-hidden="true">*</span>
+    </label>
+    <select
+      id="subject"
+      name="subject"
+      required
+      aria-controls="custom-subject-wrapper"
+      aria-expanded="false"
+      class="select select-bordered w-full bg-base-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+    >
+      <option value="" disabled selected>Select a topic...</option>
+      {subjects.map((sub) => (
+        <option value={sub}>{sub}</option>
+      ))}
+      <option value="other">Other (specify below)</option>
+    </select>
+  </div>
+
+  <div id="custom-subject-wrapper" class="hidden">
+    <label for="custom-subject" class="mb-1.5 block text-sm font-medium">
+      Custom subject <span class="text-emerald-500" aria-hidden="true">*</span>
+    </label>
+    <input
+      type="text"
+      id="custom-subject"
+      name="custom-subject"
+      placeholder="What would you like to discuss?"
+      class="input input-bordered w-full bg-base-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+    />
+  </div>
+
+  <div>
+    <label for="message" class="mb-1.5 block text-sm font-medium">
+      Message <span class="text-emerald-500" aria-hidden="true">*</span>
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      rows="4"
+      required
+      placeholder="Tell me about your project, timeline, or question..."
+      class="textarea textarea-bordered min-h-28 w-full resize-y bg-base-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="btn w-full border-0 bg-[--color-green-200] text-white hover:bg-emerald-500"
+  >
+    <span>Send via WhatsApp</span>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.08-1.33A9.93 9.93 0 1 0 12.04 2Zm0 18.02a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.02.79.81-2.94-.2-.31a8.09 8.09 0 1 1 6.83 3.77Zm4.44-6.06c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.68 2.56 4.07 3.59.57.25 1.02.4 1.37.5.58.18 1.1.15 1.51.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" />
+    </svg>
+  </button>
+</form>
+
+<script>
+  function initWhatsAppForm() {
+    const form = document.getElementById('whatsapp-contact-form') as HTMLFormElement | null;
+    const subjectSelect = document.getElementById('subject') as HTMLSelectElement | null;
+    const customWrapper = document.getElementById('custom-subject-wrapper');
+    const customInput = document.getElementById('custom-subject') as HTMLInputElement | null;
+
+    if (
+      !form ||
+      form.dataset.initialized === 'true' ||
+      !subjectSelect ||
+      !customWrapper ||
+      !customInput
+    ) return;
+    form.dataset.initialized = 'true';
+
+    subjectSelect.addEventListener('change', () => {
+      const needsCustomSubject = subjectSelect.value === 'other';
+      subjectSelect.setAttribute('aria-expanded', String(needsCustomSubject));
+
+      if (needsCustomSubject) {
+        customWrapper.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customWrapper.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const phone = form.dataset.whatsapp || '212613363308';
+      const name = (document.getElementById('name') as HTMLInputElement).value.trim();
+      const email = (document.getElementById('email') as HTMLInputElement).value.trim();
+      const message = (document.getElementById('message') as HTMLTextAreaElement).value.trim();
+
+      const finalSubject =
+        subjectSelect.value === 'other'
+          ? customInput.value.trim()
+          : subjectSelect.value;
+
+      const textLines = [
+        `Hello! I'm reaching out from your blog.`,
+        `*Name:* ${name}`,
+        email ? `*Email:* ${email}` : null,
+        `*Subject:* ${finalSubject}`,
+        `*Message:*`,
+        message,
+      ].filter((line) => line !== null);
+
+      const encodedText = encodeURIComponent(textLines.join('\n'));
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodedText}`;
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  // Run on initial load and Astro View Transitions
+  initWhatsAppForm();
+  document.addEventListener('astro:after-swap', initWhatsAppForm);
+</script>

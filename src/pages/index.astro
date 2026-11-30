@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HorizontalCard from "@/components/HorizontalCard.astro";
-import ProjectsCards from "@/components/ProjectsCards.astro";
 import { Icon } from "astro-icon/components";
 import { getCollection } from "astro:content";
 import createSlug from "@/lib/createSlug";
@@ -363,7 +362,20 @@ const BASE_URL = Astro.url.origin;
                 fill="#00B37E"></path>
             </svg>
           </div>
-          <h2 class="text-xl text-center font-semibold">+212 613 363 308</h2>
+            <a
+                href={"/contacts"}
+                class="card border border-base-300 bg-base-200 transition-colors hover:border-emerald-500/60 hover:bg-base-300"
+              >
+                <div class="card-body flex-row items-center gap-3 p-4">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
+                    <Icon name="mdi:whatsapp" class="h-5 w-5" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-semibold">whatsapp</span>
+                  </span>
+                  <span class="text-base-content/50" aria-hidden="true">↗</span>
+                </div>
+              </a>
         </div>
         <div class="flex mt-auto h-content w-full justify-center">
           <div class="flex gap-[0.7rem] text-white">
@@ -537,20 +549,6 @@ const BASE_URL = Astro.url.origin;
       </article>
       </div>
     </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="flex flex-col gap-10" data-reveal>
-    <div class="flex items-center justify-center gap-2">
-      <h2 class="text-center text-2xl font-bold
-               sm:text-3xl">
-        My Personal Open Source Projects
-      </h2>
-
-      <GithubIcon />
-    </div>
-
-    <ProjectsCards />
   </section>
 
   <!-- CV -->

@@ -5,6 +5,7 @@ const navLinks = [
   { href: "/blog", label: "blog" },
   { href: "/cv", label: "cv" },
   { href: "/certifications", label: "certifications" },
+  { href: "/projects", label: "projects" },
   { href: "/contact", label: "contact" },
 ];
 ---
@@ -47,6 +48,91 @@ const navLinks = [
     <!-- ThemeToggle à direita -->
     <div class="flex items-center">
       <ThemeToggle />
+      <button
+        id="mobile-menu-button"
+        type="button"
+        class="ml-3 inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-800 transition-colors hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-700 md:hidden"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-navigation"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Open navigation menu</span>
+        <span class="flex w-5 flex-col gap-1.5" aria-hidden="true">
+          <span class="h-0.5 w-full rounded bg-current"></span>
+          <span class="h-0.5 w-full rounded bg-current"></span>
+          <span class="h-0.5 w-full rounded bg-current"></span>
+        </span>
+      </button>
     </div>
   </nav>
+
+  <dialog
+    id="mobile-navigation"
+    class="mobile-navigation fixed inset-y-0 right-0 m-0 ml-auto h-full max-h-none w-[min(85vw,20rem)] max-w-none flex-col border-0 bg-white p-6 text-slate-900 shadow-2xl dark:bg-[#1d232a] dark:text-slate-100 md:hidden"
+    aria-label="Mobile navigation"
+  >
+    <div class="mb-8 flex items-center justify-between">
+      <span class="text-lg font-bold">Navigation</span>
+      <button
+        id="mobile-menu-close"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-2xl leading-none transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+        aria-label="Close navigation menu"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <ul class="flex flex-col gap-2">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block rounded-lg px-4 py-3 text-base font-semibold capitalize transition-colors hover:bg-slate-100 hover:text-emerald-500 dark:hover:bg-slate-700 dark:hover:text-emerald-400"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </dialog>
 </header>
+
+<style>
+  .mobile-navigation[open] {
+    display: flex;
+  }
+
+  .mobile-navigation::backdrop {
+    background: rgb(15 23 42 / 50%);
+  }
+</style>
+
+<script>
+  const menuButton = document.getElementById("mobile-menu-button");
+  const closeButton = document.getElementById("mobile-menu-close");
+  const mobileNavigation = document.getElementById("mobile-navigation");
+
+  if (
+    menuButton instanceof HTMLButtonElement &&
+    closeButton instanceof HTMLButtonElement &&
+    mobileNavigation instanceof HTMLDialogElement
+  ) {
+    menuButton.addEventListener("click", () => {
+      mobileNavigation.showModal();
+      menuButton.setAttribute("aria-expanded", "true");
+    });
+    closeButton.addEventListener("click", () => mobileNavigation.close());
+    mobileNavigation.addEventListener("close", () => {
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+    mobileNavigation.addEventListener("click", (event) => {
+      if (event.target === mobileNavigation) mobileNavigation.close();
+    });
+    mobileNavigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => mobileNavigation.close());
+    });
+  }
+</script>
